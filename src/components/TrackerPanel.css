@@ -1,0 +1,31 @@
+/* src/components/TrackerPanel.css */
+.tracker-panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 18px;
+  border-radius: 12px;
+  width: 320px;
+  color: #fff;
+  margin: 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+}
+.tracker-panel h3 { color: gold; margin: 0 0 12px 0; }
+.stats { display: flex; gap: 12px; justify-content: space-between; margin-bottom: 12px; }
+.stat { text-align: center; }
+.stat-value { font-size: 1.3rem; font-weight: 700; color: #fff; }
+.stat-label { font-size: 0.8rem; color: #ddd; }
+.badges { margin-top: 12px; }
+.badge-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { display:flex; align-items:center; gap:8px; background: rgba(255,223,0,0.08); padding:6px 8px; border-radius:10px; color:#000; }
+.badge-icon { font-size: 18px; }
+.badge-label { font-weight:700; }
+.recent { margin-top: 12px; }
+.recent ul { list-style: none; padding: 0; margin: 6px 0 0 0; max-height: 180px; overflow:auto; }
+.recent li { display:flex; gap:8px; justify-content:space-between; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,0.03); font-size: 0.95rem; }
+.recent-date { color:#ccc; }
+.recent-mins { color: gold; font-weight:700; }
+.tracker-actions { display:flex; gap:8px; margin-top:12px; }
+.tracker-actions button { flex:1; padding:8px 10px; border-radius:8px; border:none; cursor:pointer; }
+.tracker-actions .refresh { background: rgba(255,255,255,0.06); color: #fff; }
+.tracker-actions .clear { background: rgba(255,0,0,0.12); color: #fff; }
+.no-badge, .no-sessions { color: #bbb; font-size: 0.9rem; padding:6px 0; }

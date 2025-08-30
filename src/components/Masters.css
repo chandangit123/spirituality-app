@@ -1,0 +1,166 @@
+/* Flip Card */
+.card-inner {
+  perspective: 1000px;
+}
+.card-front, .card-back {
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+}
+.card-back {
+  transform: rotateY(180deg);
+  padding: 15px;
+  font-size: 14px;
+}
+.card:hover .card-front {
+  transform: rotateY(-180deg);
+}
+.card:hover .card-back {
+  transform: rotateY(0deg);
+}
+
+/* Search Bar */
+.search-bar {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 25px;
+  width: 220px;
+  text-align: center;
+}
+
+/* Carousel */
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  gap: 25px;
+  padding-bottom: 15px;
+  scroll-behavior: smooth;
+}
+.carousel::-webkit-scrollbar {
+  height: 12px;
+}
+.carousel::-webkit-scrollbar-thumb {
+  background: gold;
+  border-radius: 6px;
+}
+.carousel::-webkit-scrollbar-thumb:hover {
+  background: #ffd700cc;
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  width: 260px;
+  min-width: 260px;
+  padding: 25px;
+  flex: 0 0 auto;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  backdrop-filter: blur(6px);
+}
+.card:hover {
+  transform: translateY(-15px) rotateY(5deg);
+  box-shadow: 0 0 30px gold, 0 10px 40px rgba(255, 223, 0, 0.2);
+}
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid gold;
+  box-shadow: 0 0 15px rgba(255, 223, 0, 0.6);
+}
+.card h3 {
+  color: gold;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+.card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  overflow-y: auto;
+}
+.modal-content {
+  background: #1c1c1c;
+  padding: 40px 30px;
+  border-radius: 16px;
+  max-width: 750px;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 40px gold, 0 10px 60px rgba(255, 223, 0, 0.2);
+}
+.modal-content img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin-bottom: 25px;
+  border: 2px solid gold;
+  box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+}
+.modal-content h2 {
+  color: gold;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  text-shadow: 0 0 10px gold;
+}
+.modal-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: gold;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  color: #fff;
+}
+
+/* Modal Navigation Buttons */
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+.modal-nav button {
+  background: gold;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.modal-nav button:hover {
+  background: #fff;
+  color: black;
+}

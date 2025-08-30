@@ -1,38 +1,269 @@
-.App {
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  z-index: 1000;
+}
+.navbar a {
+  margin: 0 20px;
+  font-size: 18px;
+  color: gold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar a:hover { color: #00e6e6; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+  position: relative;
   text-align: center;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero h1 {
+  font-size: 3rem;
+  color: gold;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to { text-shadow: 0 0 30px gold, 0 0 60px white; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ---------------- Masters Section ---------------- */
+.masters {
+  padding: 60px 20px;
+  text-align: center;
+  background: #111;
+}
+.masters h2 {
+  margin-bottom: 40px;
+  color: gold;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px gold;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Carousel with horizontal scrollbar */
+.carousel {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  overflow-x: auto;
+  gap: 25px;
+  padding-bottom: 15px;
+  scroll-behavior: smooth;
+  perspective: 1500px;
+}
+
+/* Webkit Scrollbar */
+.carousel::-webkit-scrollbar { height: 12px; }
+.carousel::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius:6px; }
+.carousel::-webkit-scrollbar-thumb { background: gold; border-radius:6px; transition: 0.3s; }
+.carousel::-webkit-scrollbar-thumb:hover { background: #ffd700cc; }
+
+/* Firefox Scrollbar */
+.carousel { scrollbar-width: thin; scrollbar-color: gold rgba(255,255,255,0.05); }
+
+/* Cards */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  width: 260px;
+  min-width: 260px;
+  padding: 25px;
+  flex: 0 0 auto;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  backdrop-filter: blur(6px);
+}
+.card:hover {
+  transform: translateY(-15px) rotateY(5deg);
+  box-shadow: 0 0 30px gold, 0 10px 40px rgba(255, 223, 0, 0.2);
+}
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid gold;
+  box-shadow: 0 0 15px rgba(255, 223, 0, 0.6);
+}
+.card h3 { color: gold; margin-bottom: 10px; font-size: 1.3rem; }
+.card p { font-size: 14px; line-height: 1.6; color: #f0f0f0; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.95);
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  overflow-y: auto;
+}
+.modal-content {
+  background: #1c1c1c;
+  padding: 40px 30px;
+  border-radius: 16px;
+  max-width: 750px;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 40px gold, 0 10px 60px rgba(255, 223, 0, 0.2);
+}
+.modal-content img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin-bottom: 25px;
+  border: 2px solid gold;
+  box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+}
+.modal-content h2 { color: gold; margin-bottom: 20px; font-size: 2rem; text-shadow: 0 0 10px gold; }
+.modal-content p { font-size: 16px; line-height: 1.8; text-align: justify; margin-bottom: 15px; }
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: gold;
+  transition: 0.3s;
+}
+.close-btn:hover { color: #fff; }
+
+/* Modal Navigation Buttons */
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+.modal-nav button {
+  background: gold;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.modal-nav button:hover { background: #fff; color: black; }
+
+/* ---------------- Meditation Section ---------------- */
+.meditation {
+  padding: 60px 20px;
+  background: linear-gradient(to right, #3a6186, #89253e);
+  text-align: center;
+}
+.meditation h2 {
+  color: gold;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+.timer button {
+  background: gold;
+  border: none;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  transition: 0.3s;
+}
+.timer button:hover { background: #fff; color: black; }
+
+/* ---------------- Wisdom Quotes ---------------- */
+.wisdom {
+  padding: 60px 20px;
+  background: #141414;
+  text-align: center;
+}
+.wisdom h2 {
+  color: gold;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+.quote-box {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.quote-box p {
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+}
+.quote-box h4 { margin-top: 15px; color: gold; }
+.quote-box button {
+  margin-top: 20px;
+  background: gold;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.quote-box button:hover { background: #fff; color: black; }
+
+/* ---------------- Footer ---------------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  font-size: 14px;
+  margin-top: 40px;
 }
 
-.App-link {
-  color: #61dafb;
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+  .card { width: 220px; min-width: 220px; padding: 20px; }
+  .card img { width: 100px; height: 100px; }
+  .modal-content { padding: 35px 25px; }
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media (max-width: 768px) {
+  .card { width: 180px; min-width: 180px; padding: 18px; }
+  .card img { width: 80px; height: 80px; }
+  .modal-content { padding: 30px 20px; }
+  .modal-content h2 { font-size: 1.7rem; }
+}
+@media (max-width: 480px) {
+  .card { width: 150px; min-width: 150px; padding: 15px; }
+  .card img { width: 70px; height: 70px; }
+  .modal-content { padding: 25px 15px; }
+  .modal-content h2 { font-size: 1.5rem; }
 }
